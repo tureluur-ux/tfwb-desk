@@ -1,0 +1,40 @@
+[
+  {
+    "label": {
+      "nl": "Advertentie · van de maker",
+      "en": "Creator promotion"
+    },
+    "title": {
+      "nl": "Gratis converter, zonder gedoe.",
+      "en": "Free conversions. No fuss."
+    },
+    "description": {
+      "nl": "Bestanden verlaten je apparaat niet. Geen account, geen betaalmuur.",
+      "en": "Your files stay on your device. No account, no paywall."
+    },
+    "href": "https://github.com/tureluur-ux/tfwb-desk",
+    "action": {
+      "nl": "Meer over dit project",
+      "en": "About this project"
+    }
+  },
+  {
+    "label": {
+      "nl": "Eigen promotie",
+      "en": "Your own promotion"
+    },
+    "title": {
+      "nl": "Dit is jouw advertentieruimte.",
+      "en": "Your ad space."
+    },
+    "description": {
+      "nl": "Vervang deze tekst en link in src/ads.json met je eigen promotie.",
+      "en": "Replace this copy and link in src/ads.json with your own promotion."
+    },
+    "href": "https://github.com/tureluur-ux/tfwb-desk",
+    "action": {
+      "nl": "Bekijk de broncode",
+      "en": "View the source"
+    }
+  }
+]

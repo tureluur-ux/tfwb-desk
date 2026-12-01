@@ -29,12 +29,12 @@ De workflow in `.github/workflows/deploy-pages.yml` bouwt en publiceert automati
 
 ## Eigen advertenties
 
-Er staan twee duidelijk gelabelde advertentieposities voor eigen promoties in de site, in het Nederlands en Engels. Pas `src/ads.ts` aan om je eigen advertentietekst en link toe te voegen. Er is bewust geen advertentienetwerk, trackingpixel of externe advertentiecode opgenomen. Voor advertenties via een externe aanbieder heb je je eigen goedgekeurde account/publicatie-ID en een passende privacy- en toestemmingsinrichting nodig; die zijn niet verzonnen of ingesteld.
+Er staan twee duidelijk gelabelde advertentieposities voor eigen promoties in de site, in het Nederlands en Engels. De link **Eigen advertenties beheren** opent `src/ads.json` op GitHub. Alleen accounts met schrijftoegang tot deze repository kunnen wijzigingen publiceren; op dit moment is alleen de eigenaar `tureluur-ux` beheerder. Gebruik GitHub met je eigen account en schakel daar een passkey in als je passkeybeveiliging wilt. Deze site verzamelt of bewaart geen wachtwoord of passkey en doet niet alsof een controle in de browser veilig is. Na opslaan op `main` publiceert GitHub Actions de nieuwe advertenties. Er is bewust geen advertentienetwerk, trackingpixel of externe advertentiecode opgenomen. Voor advertenties via een externe aanbieder heb je je eigen goedgekeurde account/publicatie-ID en een passende privacy- en toestemmingsinrichting nodig; die zijn niet verzonnen of ingesteld.
 
 ## Bestanden
 
 - `src/converter.ts` — browser-only afbeeldings- en PDF-bewerkingen.
 - `src/App.tsx` — converterinterface en advertentieposities.
-- `src/ads.ts` — eigen advertentieteksten en links.
+- `src/ads.json` — eigen advertentieteksten en links, bewerkbaar via GitHub.
 - `tests/converter.test.ts` — lokale PDF- en validatietests.
 - `.github/workflows/deploy-pages.yml` — automatische GitHub Pages-deployment.

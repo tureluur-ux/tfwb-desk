@@ -21,7 +21,7 @@ import {
   Zap,
   type LucideIcon,
 } from 'lucide-react'
-import { houseAds } from './ads'
+import houseAds from './ads.json'
 import type { ConverterProgress, ImageFormat } from './converter'
 
 type Language = 'nl' | 'en'
@@ -91,6 +91,7 @@ const words = {
     changed: 'Wijziging opgeslagen',
     progress: 'Van',
     startOver: 'Opnieuw beginnen',
+    manageAds: 'Eigen advertenties beheren',
   },
   en: {
     tagline: 'FILE CONVERTER',
@@ -154,6 +155,7 @@ const words = {
     changed: 'Saved',
     progress: 'of',
     startOver: 'Start over',
+    manageAds: 'Manage your ads',
   },
 } as const
 
@@ -528,6 +530,14 @@ export default function App() {
           <span className="brand-word">TFWB<span> Converter</span></span>
         </a>
         <span>{t.footerMade}</span>
+        <a
+          className="footer-admin"
+          href="https://github.com/tureluur-ux/tfwb-desk/edit/main/src/ads.json"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <LockKeyhole size={13} />{t.manageAds}
+        </a>
         <span className="footer-free"><Check size={13} />{t.free}</span>
       </footer>
     </div>
