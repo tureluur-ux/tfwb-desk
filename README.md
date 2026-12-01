@@ -1,62 +1,40 @@
-# OmniDesk
+# TFWB Converter
 
-OmniDesk is an early Windows desktop app foundation for private, offline-first file utilities. This repository contains a runnable MVP, not the complete commercial feature set described in the original product vision. Only the workflows listed as available below are implemented; other tools are labeled as planned in the app.
+TFWB Converter is een gratis, browsergebaseerde converter voor afbeeldingen en PDF-bestanden. Bestanden worden alleen op je eigen apparaat verwerkt: de website uploadt of bewaart ze niet.
 
-## What works in this build
+## Nu beschikbaar
 
-- **PDF:** merge selected PDFs into one file; split a PDF into one file per page.
-- **Files:** scan a user-selected folder recursively for byte-identical files. Results are reported using paths relative to that folder. Nothing is deleted.
-- **Local preferences and history:** language and appearance settings plus recent task records are stored in a SQLite database in Electron's user-data directory.
-- **English and Dutch interface**, dark/light/system appearance, and an offline-first app shell.
-- **PDF drag-and-drop** through the native file-backed preload bridge; dropped documents are checked before being registered for processing.
-- **Windows packaging configuration:** x64 NSIS installer with a per-user install option.
-- **Optional release updates:** manually checked by default. Users may opt in to checks and automatic downloads at startup; installing a downloaded update still requires a restart. No network request is required by offline tools.
+- **Afbeeldingen:** JPG, PNG en WebP omzetten; meerdere bestanden tegelijk; afbeeldingsgrootte aanpassen; JPG/WebP-kwaliteit instellen; of geselecteerde afbeeldingen samenvoegen tot één PDF.
+- **PDF:** meerdere PDF's samenvoegen, of elke pagina van een PDF als afzonderlijk bestand downloaden in een ZIP-archief.
+- **Gratis:** geen account, betaalmuur, abonnement of dagelijkse limiet.
+- **Privacy:** converteren gebeurt lokaal in je browser. Een websitebezoek kan nog wel zichtbaar zijn bij je hostingprovider.
+- **Nederlands en Engels**, responsive website en GitHub Pages-deployment.
 
-The PDF workflow currently accepts up to 100 MB combined input and splits documents of up to 500 pages. Split pages are placed in a new uniquely named subfolder so existing files are not overwritten. Duplicate scans are limited to 20,000 files. These bounds reduce accidental memory and disk pressure; they are not claims of support for unlimited batch jobs.
+Limieten: maximaal 50 bestanden per opdracht, maximaal 100 MB invoer per PDF-opdracht, maximaal 200 MB afbeelding-invoer totaal en 50 MB per afbeelding, maximaal 1.500 samengevoegde pagina's en maximaal 500 pagina's per PDF-splitsing. Afbeeldingen worden voor een PDF op maximaal 2.400 pixels geschaald. Converteren kost geheugen en processorkracht op het apparaat van de bezoeker.
 
-## Requirements and development
+## Lokaal ontwikkelen
 
-- Node.js 20.19+ or 22.12+ and npm.
-- Windows is required to build the Windows NSIS installer. On other platforms, `npm run build` still builds the app bundles.
+Vereist Node.js 20.19+ of 22.12+.
 
 ```powershell
-npm install
+npm ci
 npm run dev
-```
-
-Quality checks:
-
-```powershell
-npm run typecheck
 npm test
 npm run build
 ```
 
-Build the Windows installer:
+## Publiceren via GitHub Pages
 
-```powershell
-npm run dist:win
-```
+De workflow in `.github/workflows/deploy-pages.yml` bouwt en publiceert automatisch na een push naar `main`. De repository is ingesteld op GitHub Actions voor Pages. De site gebruikt de repository-url `https://tureluur-ux.github.io/tfwb-desk/`.
 
-The installer is written to `release/`. Publish configuration targets GitHub Releases for `tureluur-ux/tfwb-desk`; publishing requires an authorized GitHub release workflow and is not performed by the local build.
+## Eigen advertenties
 
-## Security and privacy notes
+Er staan twee duidelijk gelabelde advertentieposities voor eigen promoties in de site, in het Nederlands en Engels. Pas `src/ads.ts` aan om je eigen advertentietekst en link toe te voegen. Er is bewust geen advertentienetwerk, trackingpixel of externe advertentiecode opgenomen. Voor advertenties via een externe aanbieder heb je je eigen goedgekeurde account/publicatie-ID en een passende privacy- en toestemmingsinrichting nodig; die zijn niet verzonnen of ingesteld.
 
-- Renderer Node integration is disabled. A sandboxed preload exposes a small, typed set of IPC operations; the main process validates the sender and resolves renderer-visible file tokens to paths chosen through native dialogs.
-- File work is performed locally. The duplicate finder hashes file contents using SHA-256 after grouping by size and skips symbolic links.
-- SQLite persistence uses the pure WebAssembly `sql.js` runtime. The database is local application data, not encrypted storage. Do not store passwords or sensitive secrets in it.
-- Updates are a separate online feature. PDF and duplicate-finder operations do not require a network connection.
-- The signed-license verifier uses Ed25519 and has no embedded or generated issuer key in this repository. Its document contains base64url-encoded UTF-8 JSON payload bytes (`product`, `licenseId`, `issuedAt`, optional `expiresAt`/`email`) and a base64url Ed25519 signature over those exact bytes. A product release must only be configured with the real issuer's public key after the issuer supplies it. Without that key, the app correctly reports license verification as unconfigured. A public key is not a secret, but a fabricated key would make the license trust model meaningless.
-- No AI, OCR, archive, image, audio, video, startup-management, hardware-monitoring, password-manager, encryption, or secure-vault feature is represented as working in this MVP. They remain roadmap items.
+## Bestanden
 
-## Project layout
-
-- `src/main/` — Electron main process, SQLite persistence, file workflows, license verifier.
-- `src/preload/` — renderer-safe IPC bridge.
-- `src/renderer/` — React/TypeScript interface, translations, Tailwind styles.
-- `src/shared/` — typed API shared by the preload and UI.
-- `tests/` — persistence, file-workflow, and signed-license tests.
-
-## Updating
-
-The Settings page exposes an explicit update check and an opt-in automatic check/download preference (off by default). Installed builds use `electron-updater` and the GitHub Releases metadata configured in `package.json`. Update delivery requires published, correctly versioned release artifacts; it is not required for offline functionality. Production distribution should additionally use a code-signing certificate and a release process that verifies artifacts before publication.
+- `src/converter.ts` — browser-only afbeeldings- en PDF-bewerkingen.
+- `src/App.tsx` — converterinterface en advertentieposities.
+- `src/ads.ts` — eigen advertentieteksten en links.
+- `tests/converter.test.ts` — lokale PDF- en validatietests.
+- `.github/workflows/deploy-pages.yml` — automatische GitHub Pages-deployment.
