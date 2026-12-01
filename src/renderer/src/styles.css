@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI Variable", "Segoe UI", Inter, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --canvas: #0d0f12;
+  --panel: #14171b;
+  --elevated: #1b1f24;
+  --line: #292e35;
+  --muted: #9299a3;
+  --text-primary: #f2f4f7;
+  --text-secondary: #a7adb7;
+  --accent: #8ca7ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 1000px;
+  min-height: 100vh;
+  background: var(--canvas);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #8ca7ff;
+  outline-offset: 2px;
+}
+
+.theme-light {
+  color-scheme: light;
+  --canvas: #f3f5f8;
+  --panel: #ffffff;
+  --elevated: #f5f6f8;
+  --line: #dfe3e9;
+  --muted: #68717e;
+  --text-primary: #1c222b;
+  --text-secondary: #596372;
+  --accent: #3e62d7;
+}
+
+.theme-system {
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  .theme-system {
+    color-scheme: light;
+    --canvas: #f3f5f8;
+    --panel: #ffffff;
+    --elevated: #f5f6f8;
+    --line: #dfe3e9;
+    --muted: #68717e;
+    --text-primary: #1c222b;
+    --text-secondary: #596372;
+    --accent: #3e62d7;
+  }
+}
+
+::selection {
+  background: rgba(124, 156, 255, 0.32);
+}
+
+@layer components {
+  .surface-card {
+    @apply rounded-2xl border border-line bg-panel;
+  }
+
+  .quiet-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-elevated px-4 py-2.5 text-sm font-medium text-textPrimary transition hover:border-accent/50 hover:bg-elevated/80 disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .primary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45;
+  }
+}
